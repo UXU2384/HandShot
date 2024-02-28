@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://r1qvylnh8p43"]
 
 [ext_resource type="Script" path="res://Skill/laser/Laser.cs" id="1_reiya"]
-[ext_resource type="Texture2D" path="res://Asset/Bubble/IMG_2334.PNG" id="2_1uybf"]
+[ext_resource type="Texture2D" uid="uid://bcp7eof4pwrwc" path="res://Asset/bouble/IMG_2334.PNG" id="2_1uybf"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hmcti"]
 particle_flag_disable_z = true

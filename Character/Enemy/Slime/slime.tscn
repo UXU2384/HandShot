@@ -1,18 +1,21 @@
-[gd_scene load_steps=4 format=3 uid="uid://bwrckdh70m1xq"]
+[gd_scene load_steps=7 format=3 uid="uid://bwrckdh70m1xq"]
 
 [ext_resource type="Script" path="res://Character/Enemy/Slime/Slime.cs" id="1_l2nsi"]
+[ext_resource type="Texture2D" uid="uid://cjhr0hsy5dfle" path="res://Asset/slime/IMG_2323.PNG" id="2_2n0rc"]
+[ext_resource type="Texture2D" uid="uid://cb4myj8lmcwuh" path="res://Asset/slime/IMG_2324.PNG" id="3_6a6ay"]
+[ext_resource type="Texture2D" uid="uid://clb5uxl62wbec" path="res://Asset/slime/IMG_2325.PNG" id="4_cgka1"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yk208"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("2_2n0rc")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("3_6a6ay")
 }, {
 "duration": 1.0,
-"texture": null
+"texture": ExtResource("4_cgka1")
 }],
 "loop": true,
 "name": &"move",

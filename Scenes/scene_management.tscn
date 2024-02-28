@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://du8wjff3iv21f"]
+[gd_scene load_steps=11 format=3 uid="uid://du8wjff3iv21f"]
 
 [ext_resource type="PackedScene" uid="uid://cn5j6ge0uu7y3" path="res://Libraries/AI/ai_calculator.tscn" id="1_n6rbf"]
 [ext_resource type="Script" path="res://Scenes/scene_management.cs" id="1_rhinb"]
@@ -9,6 +9,9 @@
 [ext_resource type="Script" path="res://UI/TimeLabel.cs" id="7_n1t3i"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_du0v7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tawb3"]
+font_size = 30
 
 [sub_resource type="Environment" id="Environment_leu0q"]
 background_mode = 3
@@ -22,9 +25,6 @@ fog_light_energy = 9.47
 [node name="SceneManagement" type="Node"]
 script = ExtResource("1_rhinb")
 
-[node name="Timer" type="Timer" parent="."]
-wait_time = 0.1
-
 [node name="AICalculator" parent="." instance=ExtResource("1_n6rbf")]
 process_mode = 3
 
@@ -36,7 +36,7 @@ process_mode = 3
 process_mode = 3
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="UserInterface"]
-modulate = Color(0.560784, 0.560784, 0.560784, 1)
+modulate = Color(0.196078, 0.196078, 0.196078, 0.372549)
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -95,13 +95,24 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TimeLabel" type="Label" parent="UserInterface"]
-offset_right = 40.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
 offset_bottom = 23.0
+grow_horizontal = 2
+text = "0:00:00.0"
+label_settings = SubResource("LabelSettings_tawb3")
 script = ExtResource("7_n1t3i")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_leu0q")
 
-[connection signal="timeout" from="Timer" to="UserInterface/TimeLabel" method="_on_timer_timeout"]
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
 [connection signal="AIInitialized" from="AICalculator" to="MagicForest/Player" method="_on_ai_initialized"]
 [connection signal="AIInitialized" from="AICalculator" to="UserInterface/SubViewportContainer/SubViewport/VirtualHand" method="_on_ai_initialized"]
+[connection signal="timeout" from="Timer" to="UserInterface/TimeLabel" method="_on_timer_timeout"]

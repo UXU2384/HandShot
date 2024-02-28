@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://buxxfots16c3u"]
+
+[ext_resource type="Script" path="res://UI/FloatingNum.cs" id="1_ilhnn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_btuxy"]
+font_size = 30
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="DamageNum" type="Label"]
+offset_top = -100.0
+offset_right = 51.0001
+offset_bottom = -55.0
+text = "222"
+label_settings = SubResource("LabelSettings_btuxy")
+horizontal_alignment = 1
+script = ExtResource("1_ilhnn")

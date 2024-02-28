@@ -11,16 +11,23 @@ config_version=5
 [application]
 
 config/name="HandShot"
-config/features=PackedStringArray("4.2", "Forward Plus")
+run/main_scene="res://Scenes/scene_management.tscn"
+config/features=PackedStringArray("4.2", "C#", "Forward Plus")
 config/icon="res://icon.svg"
-
-[display]
-
-window/size/mode=4
 
 [dotnet]
 
 project/assembly_name="HandShot"
+
+[filesystem]
+
+import/blender/enabled=false
+
+[importer_defaults]
+
+animation_library={
+"animation/fps": 60.0
+}
 
 [layer_names]
 
