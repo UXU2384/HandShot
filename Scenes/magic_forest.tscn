@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://cv4wlbrg460qk"]
 
 [ext_resource type="Script" path="res://Scenes/MagicForest.cs" id="1_uuicu"]
-[ext_resource type="PackedScene" path="res://Character/Enemy/Slime/slime.tscn" id="2_oh2ee"]
+[ext_resource type="PackedScene" uid="uid://bwrckdh70m1xq" path="res://Character/Enemy/Slime/slime.tscn" id="2_oh2ee"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mcp2v"]
 size = Vector2(1200, 1080)
