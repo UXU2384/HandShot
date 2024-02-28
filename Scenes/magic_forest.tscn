@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://cv4wlbrg460qk"]
+
+[ext_resource type="Script" path="res://Scenes/MagicForest.cs" id="1_uuicu"]
+[ext_resource type="PackedScene" path="res://Character/Enemy/Slime/slime.tscn" id="2_oh2ee"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mcp2v"]
+size = Vector2(1200, 1080)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_yemin"]
+
+[sub_resource type="Curve2D" id="Curve2D_wrvys"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 600, -540, 0, 0, 0, 0, -600, -540, 0, 0, 0, 0, -600, 540, 0, 0, 0, 0, 600, 540, 0, 0, 0, 0, 600, -540)
+}
+point_count = 5
+
+[node name="MagicForest" type="Area2D"]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_uuicu")
+Mobs = Array[PackedScene]([ExtResource("2_oh2ee")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_mcp2v")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.490196, 0.490196, 0.490196, 1)
+scale = Vector2(1200, 1080)
+texture = SubResource("CanvasTexture_yemin")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="MobPath2D" type="Path2D" parent="."]
+curve = SubResource("Curve2D_wrvys")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="MobPath2D"]
+position = Vector2(600, -540)
+rotation = 3.14159
+
+[node name="MobTimer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="body_exited" from="." to="." method="_on_out_boundary"]
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
