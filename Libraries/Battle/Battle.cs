@@ -71,7 +71,7 @@ namespace Battle
 		}
 		private static void DisplayNumber(Node2D body, int value)
 		{
-			var packedScene = GD.Load<PackedScene>("res://UI/floating_num.tscn");
+			var packedScene = GD.Load<PackedScene>("res://UI/FloatingNum/floating_num.tscn");
 			var floatingNum = packedScene.Instantiate<FloatingNum>();
 			floatingNum.SetText(value);
 			body.AddChild(floatingNum);
@@ -125,7 +125,8 @@ namespace Battle
 			this.cd = cd;
 			tick = cd;
 		}
-		public void ChangeCD(double value){
+		public void ChangeCD(double value)
+		{
 			cd = value;
 		}
 		public void Trigger(Node2D body)

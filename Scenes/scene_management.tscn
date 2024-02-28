@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://Scenes/scene_management.cs" id="1_rhinb"]
 [ext_resource type="PackedScene" uid="uid://cv4wlbrg460qk" path="res://Scenes/magic_forest.tscn" id="2_gq0pg"]
 [ext_resource type="Script" path="res://UI/VirtualHand.cs" id="2_xquk3"]
-[ext_resource type="Script" path="res://UI/PlayerHealthBar.cs" id="3_2lk74"]
+[ext_resource type="Script" path="res://UI/PlayerHealthBar/PlayerHealthBar.cs" id="3_2lk74"]
 [ext_resource type="PackedScene" uid="uid://bqn8ruuw52skj" path="res://Character/Player/player.tscn" id="3_75b6l"]
 [ext_resource type="Script" path="res://UI/TimeLabel.cs" id="7_n1t3i"]
 

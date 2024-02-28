@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://co25nevoqp74a"]
 
-[ext_resource type="Script" path="res://UI/PlayerHealthBar.cs" id="1_h0ru2"]
+[ext_resource type="Script" path="res://UI/PlayerHealthBar/PlayerHealthBar.cs" id="1_h0ru2"]
 
 [node name="PlayerHealthBar" type="ProgressBar"]
 self_modulate = Color(1, 0, 0, 1)

@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://buxxfots16c3u"]
 
-[ext_resource type="Script" path="res://UI/FloatingNum.cs" id="1_ilhnn"]
+[ext_resource type="Script" path="res://UI/FloatingNum/FloatingNum.cs" id="1_ilhnn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_btuxy"]
 font_size = 30
