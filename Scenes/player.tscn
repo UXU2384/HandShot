@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://bqn8ruuw52skj"]
+
+[ext_resource type="Script" path="res://Scripts/Player/Player.cs" id="1_0wfdp"]
+[ext_resource type="Texture2D" uid="uid://l8tpi0b4e7kr" path="res://Art/Player/IMG_2332.PNG" id="2_782ju"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yh4tl"]
+radius = 16.0
+height = 44.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 0
+collision_priority = 100.0
+motion_mode = 1
+script = ExtResource("1_0wfdp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.6, 1.2, 1.2, 1)
+position = Vector2(1.13, -4.88)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_782ju")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_yh4tl")

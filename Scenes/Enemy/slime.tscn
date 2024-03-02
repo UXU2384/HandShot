@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://bwrckdh70m1xq"]
+
+[ext_resource type="Script" path="res://Scripts/Enemy/Slime.cs" id="1_l2nsi"]
+[ext_resource type="Texture2D" uid="uid://cjhr0hsy5dfle" path="res://Art/slime/IMG_2323.PNG" id="2_2n0rc"]
+[ext_resource type="Texture2D" uid="uid://cb4myj8lmcwuh" path="res://Art/slime/IMG_2324.PNG" id="3_6a6ay"]
+[ext_resource type="Texture2D" uid="uid://clb5uxl62wbec" path="res://Art/slime/IMG_2325.PNG" id="4_cgka1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yk208"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2n0rc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6a6ay")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cgka1")
+}],
+"loop": true,
+"name": &"move",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hg626"]
+size = Vector2(48, 32)
+
+[node name="Slime" type="CharacterBody2D"]
+collision_mask = 6
+motion_mode = 1
+script = ExtResource("1_l2nsi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+modulate = Color(2, 1.2, 2, 1)
+position = Vector2(0, -4)
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_yk208")
+animation = &"move"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hg626")
