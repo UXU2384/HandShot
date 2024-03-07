@@ -5,7 +5,7 @@ namespace Battle
 {
 	public interface IDamageable
 	{
-		public Ability Ability { get; }
+		public Ability Ability { get;}
 		public Stats Stats { get; set; }
 		public void TakeDamage(int damage);
 	}
