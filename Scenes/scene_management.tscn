@@ -1,12 +1,12 @@
 [gd_scene load_steps=11 format=3 uid="uid://du8wjff3iv21f"]
 
-[ext_resource type="PackedScene" uid="uid://cn5j6ge0uu7y3" path="res://Libraries/AI/ai_calculator.tscn" id="1_n6rbf"]
-[ext_resource type="Script" path="res://Scenes/scene_management.cs" id="1_rhinb"]
+[ext_resource type="PackedScene" uid="uid://cn5j6ge0uu7y3" path="res://Scenes/ai_calculator.tscn" id="1_n6rbf"]
+[ext_resource type="Script" path="res://Scripts/scene_management.cs" id="1_rhinb"]
 [ext_resource type="PackedScene" uid="uid://cv4wlbrg460qk" path="res://Scenes/magic_forest.tscn" id="2_gq0pg"]
-[ext_resource type="Script" path="res://UI/VirtualHand.cs" id="2_xquk3"]
-[ext_resource type="Script" path="res://UI/PlayerHealthBar/PlayerHealthBar.cs" id="3_2lk74"]
-[ext_resource type="PackedScene" uid="uid://bqn8ruuw52skj" path="res://Character/Player/player.tscn" id="3_75b6l"]
-[ext_resource type="Script" path="res://UI/TimeLabel.cs" id="7_n1t3i"]
+[ext_resource type="Script" path="res://Scripts/UI/VirtualHand.cs" id="2_xquk3"]
+[ext_resource type="Script" path="res://Scripts/UI/PlayerHealthBar.cs" id="3_2lk74"]
+[ext_resource type="PackedScene" uid="uid://bqn8ruuw52skj" path="res://Scenes/player.tscn" id="3_75b6l"]
+[ext_resource type="Script" path="res://Scripts/UI/TimeLabel.cs" id="7_n1t3i"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_du0v7"]
 
@@ -36,7 +36,7 @@ process_mode = 3
 process_mode = 3
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="UserInterface"]
-modulate = Color(0.196078, 0.196078, 0.196078, 0.372549)
+modulate = Color(0.784314, 0.784314, 0.784314, 0.784314)
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
