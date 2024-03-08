@@ -13,7 +13,7 @@ config_version=5
 config/name="HandShot"
 run/main_scene="res://Scenes/scene_management.tscn"
 config/features=PackedStringArray("4.2", "C#", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://Art/icon.svg"
 
 [dotnet]
 

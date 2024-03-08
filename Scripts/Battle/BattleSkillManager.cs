@@ -7,7 +7,7 @@ namespace Battle
     {
         private double cd = 0, tick = 0;
         private readonly PackedScene packedScene;
-        public SkillManager(String name, double cd)
+        public SkillManager(string name, double cd)
         {
             try
             {

@@ -15,7 +15,7 @@ public partial class Player : CharacterBody2D, IDamageable
 		instance?.QueueFree();
 		instance = this;
 
-		Ability = new Ability(10, 0, 200);
+		Ability = new Ability(BasicAbility, 1);
 		Stats = new Stats(Ability);
 		exp = 0;
 

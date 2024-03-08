@@ -1,7 +1,7 @@
 using Godot;
 using System;
 using Battle;
-public partial class MagicForest : Area2D
+public partial class MagicGrassland : Area2D
 {
 	[Export]
 	public PackedScene[] Mobs { get; set; }

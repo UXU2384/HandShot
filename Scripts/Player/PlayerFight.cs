@@ -13,6 +13,8 @@ public partial class Player
 
     [Signal]
     public delegate void PlayerDiedEventHandler();
+    [Signal]
+    public delegate void PlayerLevelUpEventHandler();
     private void Attack(double delta)
     {
         int index = 0;
@@ -40,8 +42,7 @@ public partial class Player
         level++;
 
         maxExp = (int)(maxExp * magnification);
-        Ability = new(BasicAbility, level * magnification);
-        Stats = new(Ability);
+        EmitSignal(SignalName.PlayerLevelUp);
     }
     public void TakeDamage(int damage)
     {

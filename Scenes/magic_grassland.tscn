@@ -1,12 +1,11 @@
 [gd_scene load_steps=6 format=3 uid="uid://cv4wlbrg460qk"]
 
-[ext_resource type="Script" path="res://Scripts/MagicForest.cs" id="1_uuicu"]
+[ext_resource type="Script" path="res://Scripts/MagicGrassland.cs" id="1_uuicu"]
 [ext_resource type="PackedScene" uid="uid://bwrckdh70m1xq" path="res://Scenes/Enemy/slime.tscn" id="2_oh2ee"]
+[ext_resource type="Texture2D" uid="uid://dj2g62ngrga2y" path="res://Art/magicGrassland/magic_grassland.jpg" id="3_s3bd3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mcp2v"]
 size = Vector2(1200, 1080)
-
-[sub_resource type="CanvasTexture" id="CanvasTexture_yemin"]
 
 [sub_resource type="Curve2D" id="Curve2D_wrvys"]
 _data = {
@@ -24,9 +23,7 @@ Mobs = Array[PackedScene]([ExtResource("2_oh2ee")])
 shape = SubResource("RectangleShape2D_mcp2v")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(0.490196, 0.490196, 0.490196, 1)
-scale = Vector2(1200, 1080)
-texture = SubResource("CanvasTexture_yemin")
+texture = ExtResource("3_s3bd3")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 

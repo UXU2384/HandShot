@@ -79,7 +79,7 @@ public partial class AICalculator : Node
             {
                 fingerPosition[i] = Json.ParseString(dataArray[i]).AsFloat32Array();
             }
-            // fingerPos = DetectAndStorePos(fingerPosition);
+            fingerPos = DetectAndStorePos(fingerPosition);
         }
     }
     private string CheckConditions(int conditionMask)
