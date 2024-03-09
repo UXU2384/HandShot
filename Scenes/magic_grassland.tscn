@@ -23,6 +23,8 @@ Mobs = Array[PackedScene]([ExtResource("2_oh2ee")])
 shape = SubResource("RectangleShape2D_mcp2v")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1.52588e-05, -6.00002)
+scale = Vector2(0.546296, 0.624074)
 texture = ExtResource("3_s3bd3")
 
 [node name="Camera2D" type="Camera2D" parent="."]

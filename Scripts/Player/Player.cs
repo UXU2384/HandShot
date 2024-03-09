@@ -18,9 +18,13 @@ public partial class Player : CharacterBody2D, IDamageable
 		Ability = new Ability(BasicAbility, 1);
 		Stats = new Stats(Ability);
 		exp = 0;
-
-		skills = new SkillManager[5] { new("pulse_laser", 2), new("laser", 1), new("laser", 1), new("laser", 1), new("laser", 1) };
-
+		
+		skills = new SkillManager[5];
+		for (int i = 0; i < 5; i++)
+		{
+			SetSkill(i, new("pulse_laser", 2));
+		}
+		
 		GetGameWindowSize();
 		CreateFingerSprite();
 	}

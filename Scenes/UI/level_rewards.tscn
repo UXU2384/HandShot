@@ -1,13 +1,17 @@
 [gd_scene load_steps=4 format=3 uid="uid://ceyllj15i4ydi"]
 
 [ext_resource type="Script" path="res://Scripts/UI/LevelRewards.cs" id="1_s1n1k"]
-[ext_resource type="PackedScene" uid="uid://cn5j6ge0uu7y3" path="res://Scenes/ai_calculator.tscn" id="2_8udl0"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_70bf4"]
 font_size = 28
 outline_color = Color(0, 0, 0, 1)
 
-[node name="LevelRewards" type="Panel"]
+[sub_resource type="LabelSettings" id="LabelSettings_ui61p"]
+font_size = 40
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="LevelRewards" type="Panel" node_paths=PackedStringArray("optionRect", "label")]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -20,8 +24,11 @@ offset_bottom = 318.5
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_s1n1k")
+optionRect = [NodePath("HBoxContainer/Option1"), NodePath("HBoxContainer/Option2"), NodePath("HBoxContainer/Option3")]
+label = NodePath("Label")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -107,6 +114,17 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
 
-[node name="AICalculator" parent="." instance=ExtResource("2_8udl0")]
-
-[connection signal="AIInitialized" from="AICalculator" to="." method="_on_player_level_up"]
+[node name="Label" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_right = 180.0
+offset_bottom = 55.0
+grow_horizontal = 2
+text = "選擇替換的技能槽位:"
+label_settings = SubResource("LabelSettings_ui61p")
+horizontal_alignment = 1
+vertical_alignment = 1

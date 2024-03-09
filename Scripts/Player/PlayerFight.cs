@@ -9,12 +9,16 @@ public partial class Player
     public Ability Ability { get; set; }
     public Stats Stats { get; set; }
 
-    private SkillManager[] skills;
+    public SkillManager[] skills { get; private set; }
 
     [Signal]
     public delegate void PlayerDiedEventHandler();
     [Signal]
     public delegate void PlayerLevelUpEventHandler();
+    public void SetSkill(int num, SkillManager skill)
+    {
+        skills[num] = skill;
+    }
     private void Attack(double delta)
     {
         int index = 0;
@@ -43,6 +47,7 @@ public partial class Player
 
         maxExp = (int)(maxExp * magnification);
         EmitSignal(SignalName.PlayerLevelUp);
+        GetTree().Paused = true;
     }
     public void TakeDamage(int damage)
     {

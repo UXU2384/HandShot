@@ -3,53 +3,132 @@ using System.Text.RegularExpressions;
 using Battle;
 using Godot;
 
+internal enum RewardProcess
+{
+	SelectReward,
+	SelectFinger
+}
 public partial class LevelRewards : Panel
 {
 	private readonly string[] skills = { "pulse_laser", "laser" };
 	private SkillManager[] rewards;
+	private SkillManager reward;
+
+	[Export]
+	public ColorRect[] optionRect;
+	private Color defaultColor = new(0.145f, 0.145f, 0.145f, 0.761f);
+
+	[Export]
+	public Label label;
+	private Color white = new(1, 1, 1);
 
 	private Player player;
 	private AICalculator calculator;
 
+	private RewardProcess process;
 	private double confirmTime = 3, deltaTime = 0;
-	
-	public override void _Ready()
-	{
-		Hide();
-		//ProcessMode = ProcessModeEnum.Disabled;
-	}
+	private int handNum;
 	private void _on_player_level_up()
 	{
 		player = Player.Instance;
 		calculator = AICalculator.Instance;
+
 		rewards = new SkillManager[3];
+
+		process = RewardProcess.SelectReward;
 
 		Random random = new();
 		for (int i = 0; i < rewards.Length; i++)
 		{
 			int rng = random.Next(skills.Length);
-			rewards[i] = new SkillManager(skills[rng], 2);
+			rewards[i] = new SkillManager(skills[rng], 1);
+
+			var optionLabel = GetNode<Label>($"HBoxContainer/Option{i + 1}/Label");
+			optionLabel.Text = $"{skills[rng]}\n{skills[rng]}";
 		}
 
-		// ProcessMode = ProcessModeEnum.Inherit;
 		Show();
 	}
 	public override void _Process(double delta)
 	{
-		string num = calculator.fingerPos;
-		if (num is not null && num != "")
+		var fingerPos = calculator.fingerPos;
+		if (fingerPos is not null && fingerPos != "")
 		{
-			if (Regex.IsMatch(num, "^[1-3]$"))
+			HandNumEqualFingerPos(fingerPos.ToInt() - 1);
+		}
+
+		deltaTime += delta;
+
+		switch (process)
+		{
+			case RewardProcess.SelectReward:
+				label.Hide();
+				GetNode<Control>("HBoxContainer").Show();
+
+				SelectReward();
+				break;
+			case RewardProcess.SelectFinger:
+				GetNode<Control>("HBoxContainer").Hide();
+				label.Show();
+
+				SelectFinger();
+				break;
+			default:
+				break;
+		}
+	}
+	private bool HandNumEqualFingerPos(int fingerPos)
+	{
+		if (handNum != fingerPos)
+		{
+			if (handNum >= 0 && handNum < rewards.Length)
 			{
-				deltaTime += delta;
-				if (deltaTime >= confirmTime)
-				{
-					GD.Print("next door bro");
-				}
+				optionRect[handNum].Color = defaultColor;
+				label.LabelSettings.FontColor = white;
 			}
-			else
+
+			handNum = fingerPos;
+			deltaTime = 0;
+		}
+		return true;
+	}
+	private void SelectReward()
+	{
+		if (handNum >= 0 && handNum < rewards.Length)
+		{
+			var originalColor = optionRect[handNum].Color;
+			originalColor.G = (float)(deltaTime / confirmTime);
+
+			optionRect[handNum].Color = originalColor;
+
+			if (deltaTime >= confirmTime)
 			{
+				reward = rewards[handNum];
+
 				deltaTime = 0;
+				process = RewardProcess.SelectFinger;
+			}
+		}
+	}
+	private void SelectFinger()
+	{
+		if (handNum >= 0 && handNum <= 4)
+		{
+			label.Text = $"選擇替換的技能槽位:\n{handNum + 1}";
+
+			var colorValue = (float)(1 - deltaTime / confirmTime);
+
+			label.LabelSettings.FontColor = new Color(colorValue, 1f, colorValue);
+
+			if (deltaTime >= confirmTime)
+			{
+				player.SetSkill(handNum, reward);
+
+				deltaTime = 0;
+				process = RewardProcess.SelectReward;
+
+				Hide();
+				GetTree().Paused = false;
 			}
 		}
 	}
