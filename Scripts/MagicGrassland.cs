@@ -7,7 +7,7 @@ public partial class MagicGrassland : Area2D
 	public PackedScene[] Mobs { get; set; }
 	private PathFollow2D mobSpawnLocation;
 	private TimeLabel timer;
-	private int score = 0;
+	public int score = 0;
 	public override void _Ready()
 	{
 		mobSpawnLocation = GetNode<PathFollow2D>("MobPath2D/PathFollow2D");
@@ -25,7 +25,7 @@ public partial class MagicGrassland : Area2D
 		mob.OnEnemyDied += Player.Instance.KillEnemy;
 
 		int time = timer.GetTotalSeconds();
-		mob.Level += time/15;
+		mob.Level += time / 15;
 		AddChild(mob);
 	}
 	private void _on_out_boundary(Node2D body)

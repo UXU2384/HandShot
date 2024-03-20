@@ -1,13 +1,14 @@
-[gd_scene load_steps=12 format=3 uid="uid://du8wjff3iv21f"]
+[gd_scene load_steps=13 format=3 uid="uid://du8wjff3iv21f"]
 
 [ext_resource type="PackedScene" uid="uid://cn5j6ge0uu7y3" path="res://Scenes/ai_calculator.tscn" id="1_n6rbf"]
 [ext_resource type="Script" path="res://Scripts/scene_management.cs" id="1_rhinb"]
 [ext_resource type="PackedScene" uid="uid://cv4wlbrg460qk" path="res://Scenes/magic_grassland.tscn" id="2_gq0pg"]
-[ext_resource type="Script" path="res://Scripts/UI/VirtualHand.cs" id="2_xquk3"]
 [ext_resource type="Script" path="res://Scripts/UI/PlayerHealthBar.cs" id="3_2lk74"]
 [ext_resource type="PackedScene" uid="uid://bqn8ruuw52skj" path="res://Scenes/player.tscn" id="3_75b6l"]
+[ext_resource type="Script" path="res://Scripts/UI/CameraView.cs" id="5_rktb7"]
 [ext_resource type="Script" path="res://Scripts/UI/TimeLabel.cs" id="7_n1t3i"]
 [ext_resource type="PackedScene" uid="uid://ceyllj15i4ydi" path="res://Scenes/UI/level_rewards.tscn" id="8_kolw8"]
+[ext_resource type="PackedScene" uid="uid://cmk1bkb8clmuw" path="res://Scenes/UI/finish.tscn" id="9_w2fj1"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_du0v7"]
 
@@ -37,7 +38,7 @@ process_mode = 3
 process_mode = 3
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="UserInterface"]
-modulate = Color(0.784314, 0.784314, 0.784314, 0.784314)
+modulate = Color(0.721569, 0.721569, 0.721569, 1)
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -54,10 +55,9 @@ handle_input_locally = false
 size = Vector2i(300, 250)
 render_target_update_mode = 4
 
-[node name="VirtualHand" type="Line2D" parent="UserInterface/SubViewportContainer/SubViewport"]
-points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-closed = true
-script = ExtResource("2_xquk3")
+[node name="VirtualHand" type="Sprite2D" parent="UserInterface/SubViewportContainer/SubViewport"]
+position = Vector2(150, 125)
+script = ExtResource("5_rktb7")
 
 [node name="PlayerHealthBar" type="ProgressBar" parent="UserInterface"]
 self_modulate = Color(1, 0, 0, 1)
@@ -108,7 +108,9 @@ label_settings = SubResource("LabelSettings_tawb3")
 script = ExtResource("7_n1t3i")
 
 [node name="LevelRewards" parent="UserInterface" instance=ExtResource("8_kolw8")]
-process_mode = 2
+visible = false
+
+[node name="Finish" parent="UserInterface" instance=ExtResource("9_w2fj1")]
 visible = false
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -120,5 +122,6 @@ autostart = true
 
 [connection signal="AIInitialized" from="AICalculator" to="MagicGrassland/Player" method="_on_ai_initialized"]
 [connection signal="AIInitialized" from="AICalculator" to="UserInterface/SubViewportContainer/SubViewport/VirtualHand" method="_on_ai_initialized"]
+[connection signal="PlayerDied" from="MagicGrassland/Player" to="." method="_on_player_died"]
 [connection signal="PlayerLevelUp" from="MagicGrassland/Player" to="UserInterface/LevelRewards" method="_on_player_level_up"]
 [connection signal="timeout" from="Timer" to="UserInterface/TimeLabel" method="_on_timer_timeout"]

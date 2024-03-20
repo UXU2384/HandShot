@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://cmk1bkb8clmuw"]
+
+[ext_resource type="Script" path="res://Scripts/UI/Finish.cs" id="1_vah47"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_80ssq"]
+font_size = 50
+
+[node name="Finish" type="ColorRect"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -250.0
+offset_right = 200.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0117647, 0.0117647, 0.0117647, 0.686275)
+script = ExtResource("1_vah47")
+
+[node name="Message" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -175.0
+offset_top = 60.0
+offset_right = 175.0
+offset_bottom = 346.0
+grow_horizontal = 2
+text = "被擊敗了...
+歷時
+56小時
+56分56秒
+獲得30分"
+label_settings = SubResource("LabelSettings_80ssq")
+horizontal_alignment = 1

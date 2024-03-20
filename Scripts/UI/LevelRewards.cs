@@ -47,6 +47,7 @@ public partial class LevelRewards : Panel
 			optionLabel.Text = $"{skills[rng]}\n{skills[rng]}";
 		}
 
+		ProcessMode = ProcessModeEnum.WhenPaused;
 		Show();
 	}
 	public override void _Process(double delta)
@@ -114,11 +115,9 @@ public partial class LevelRewards : Panel
 	{
 		if (handNum >= 0 && handNum <= 4)
 		{
-			label.Text = $"選擇替換的技能槽位:\n{handNum + 1}";
-
 			var colorValue = (float)(1 - deltaTime / confirmTime);
-
 			label.LabelSettings.FontColor = new Color(colorValue, 1f, colorValue);
+			label.Text = $"選擇替換的技能槽位:\n{handNum + 1}";
 
 			if (deltaTime >= confirmTime)
 			{
@@ -127,6 +126,7 @@ public partial class LevelRewards : Panel
 				deltaTime = 0;
 				process = RewardProcess.SelectReward;
 
+				ProcessMode = ProcessModeEnum.Disabled;
 				Hide();
 				GetTree().Paused = false;
 			}

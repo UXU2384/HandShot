@@ -3,17 +3,15 @@ using System;
 using Battle;
 public partial class PulseLaser : Laser
 {
+    public override void _Ready()
+    {
+		magnification = 1;
+        base._Ready();
+    }
     public override void _PhysicsProcess(double delta)
     {
         base.HandleCollisionAndEffects();
     }
-    protected override void DealDamageToTarget()
-	{
-		if (GetCollider() is IDamageable target)
-		{
-			target.TakeDamage(atk / 5);
-		}
-	}
     private void _on_timer_timeout()
 	{
 		attacking = false;

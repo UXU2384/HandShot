@@ -5,7 +5,9 @@ using Battle;
 public partial class Laser : RayCast2D
 {
 	protected IDamageable parent;
+	public int Level = 1;
 	protected int atk = 0;
+	protected double magnification = 0.2;
 	protected double atkInternal = 0.1, deltaTime = 0;
 	protected bool attacking = true;
 	protected Vector2 EndPoint;
@@ -14,7 +16,7 @@ public partial class Laser : RayCast2D
 	public override void _Ready()
 	{
 		SetParent();
-		atk = parent.Stats.TotalAtk;
+		atk = (int)(parent.Stats.TotalAtk * magnification);
 		GetNode<Timer>("Timer").Start();
 	}
 	private void SetParent()
@@ -73,7 +75,7 @@ public partial class Laser : RayCast2D
 	{
 		if (GetCollider() is IDamageable target)
 		{
-			target.TakeDamage(atk / 5);
+			target.TakeDamage(atk);
 		}
 	}
 	private void _on_timer_timeout()

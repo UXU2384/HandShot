@@ -21,10 +21,6 @@ namespace Battle
             this.cd = cd;
             tick = cd;
         }
-        public void ChangeCD(double value)
-        {
-            cd = value;
-        }
         public void Trigger(Node2D body)
         {
             var skill = packedScene.Instantiate();

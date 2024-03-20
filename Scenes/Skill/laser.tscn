@@ -55,5 +55,6 @@ texture = ExtResource("2_1uybf")
 lifetime = 0.3
 
 [node name="Timer" type="Timer" parent="."]
+one_shot = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

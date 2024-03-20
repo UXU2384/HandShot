@@ -28,7 +28,7 @@ scale_min = 0.01
 scale_max = 0.01
 
 [node name="PulseLaser" type="RayCast2D"]
-modulate = Color(0.8, 1.6, 1.6, 1)
+modulate = Color(0.2, 1, 1.8, 1)
 show_behind_parent = true
 target_position = Vector2(800, 0)
 collision_mask = 3
@@ -55,5 +55,6 @@ texture = ExtResource("2_rpidn")
 lifetime = 0.3
 
 [node name="Timer" type="Timer" parent="."]
+one_shot = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
