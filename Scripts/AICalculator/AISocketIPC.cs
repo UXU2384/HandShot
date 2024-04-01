@@ -6,9 +6,9 @@ using System.Threading;
 
 public partial class AICalculator : Node
 {
-    public Image cameraView = new();
     private readonly TcpListener listener = new(IPAddress.Parse("127.0.0.1"), 18311);
     private NetworkStream stream;
+    public Image cameraView = new();
     private void SocketConnect()
     {
         listener.Start();

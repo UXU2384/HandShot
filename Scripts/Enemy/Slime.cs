@@ -1,6 +1,5 @@
-using Godot;
-using System;
 using Battle;
+
 public partial class Slime : Enemy
 {
     public override void _Ready()

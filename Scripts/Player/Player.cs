@@ -1,10 +1,9 @@
 using Godot;
-using System;
 using Battle;
 public partial class Player : CharacterBody2D, IDamageable
 {
-	private static Player instance;
-	private Sprite2D[] sprites;
+	static Player instance;
+	public Sprite2D[] sprites;
 
 	public static Player Instance
 	{
@@ -18,19 +17,24 @@ public partial class Player : CharacterBody2D, IDamageable
 		Ability = new Ability(BasicAbility, 1);
 		Stats = new Stats(Ability);
 		exp = 0;
-		
-		skills = new SkillManager[5];
-		for (int i = 0; i < 5; i++)
-		{
-			SetSkill(i, new("pulse_laser", 2));
-		}
-		
+
 		GetGameWindowSize();
 		CreateFingerSprite();
+
+		PackedScene waterGun = GD.Load<PackedScene>("res://Scenes/Skill/water_gun.tscn");
+		PackedScene shield = GD.Load<PackedScene>("res://Scenes/Skill/slime_shield.tscn");
+
+		Skills = new string[5];
+		for (int i = 0; i < 4; i++)
+		{
+			SetSkill(i, waterGun.Instantiate());
+		}
+		var shieldInstance = shield.Instantiate() as SlimeShield;
+		SetSkill(4, shieldInstance);
+		shieldInstance.Selected(4);
 	}
 	public override void _PhysicsProcess(double delta)
 	{
 		UpdateFingerPositions(calculator.fingerPosition);
-		Attack(delta);
 	}
 }

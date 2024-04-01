@@ -4,20 +4,20 @@ using Battle;
 
 partial class Player
 {
-    private AICalculator calculator;
-    private Vector2 windowSize, halfWindowSize, scaledWindowSize;
-    private const float toleranceDistance = 10f;
-    private void _on_ai_initialized()
+    AICalculator calculator;
+    Vector2 windowSize, halfWindowSize, scaledWindowSize;
+    const float toleranceDistance = 10f;
+    void _on_ai_initialized()
     {
         calculator = AICalculator.Instance;
     }
-    private void GetGameWindowSize()
+    void GetGameWindowSize()
     {
         windowSize = DisplayServer.WindowGetSize();
         scaledWindowSize = windowSize / new Vector2(300, 250);
         halfWindowSize = windowSize / 2;
     }
-	private void CreateFingerSprite()
+	void CreateFingerSprite()
 	{
 		sprites = new Sprite2D[5];
 		for (int i = 0; i < sprites.Length; i++)
@@ -30,7 +30,7 @@ partial class Player
 			AddChild(sprites[i]);
 		}
 	}
-    private void UpdateFingerPositions(float[][] fingerPositions)
+    void UpdateFingerPositions(float[][] fingerPositions)
     {
         int index = 1;
         foreach (var sprite in sprites)

@@ -1,13 +1,7 @@
 using Godot;
-using System;
 using Battle;
 public partial class PulseLaser : Laser
 {
-    public override void _Ready()
-    {
-		magnification = 1;
-        base._Ready();
-    }
     public override void _PhysicsProcess(double delta)
     {
         base.HandleCollisionAndEffects();

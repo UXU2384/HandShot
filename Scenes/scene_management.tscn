@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://du8wjff3iv21f"]
+[gd_scene load_steps=14 format=3 uid="uid://du8wjff3iv21f"]
 
 [ext_resource type="PackedScene" uid="uid://cn5j6ge0uu7y3" path="res://Scenes/ai_calculator.tscn" id="1_n6rbf"]
 [ext_resource type="Script" path="res://Scripts/scene_management.cs" id="1_rhinb"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://Scripts/UI/CameraView.cs" id="5_rktb7"]
 [ext_resource type="Script" path="res://Scripts/UI/TimeLabel.cs" id="7_n1t3i"]
 [ext_resource type="PackedScene" uid="uid://ceyllj15i4ydi" path="res://Scenes/UI/level_rewards.tscn" id="8_kolw8"]
+[ext_resource type="PackedScene" uid="uid://blwr84b2ivtdj" path="res://Scenes/Skill/water_gun.tscn" id="9_pu0ke"]
 [ext_resource type="PackedScene" uid="uid://cmk1bkb8clmuw" path="res://Scenes/UI/finish.tscn" id="9_w2fj1"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_du0v7"]
@@ -38,7 +39,6 @@ process_mode = 3
 process_mode = 3
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="UserInterface"]
-modulate = Color(0.721569, 0.721569, 0.721569, 1)
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -109,6 +109,7 @@ script = ExtResource("7_n1t3i")
 
 [node name="LevelRewards" parent="UserInterface" instance=ExtResource("8_kolw8")]
 visible = false
+skills = Array[PackedScene]([ExtResource("9_pu0ke")])
 
 [node name="Finish" parent="UserInterface" instance=ExtResource("9_w2fj1")]
 visible = false

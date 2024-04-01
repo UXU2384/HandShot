@@ -1,7 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://r1qvylnh8p43"]
+[gd_scene load_steps=5 format=3 uid="uid://b5qp4o5yrkfsb"]
 
-[ext_resource type="Script" path="res://Scripts/Skill/Laser.cs" id="1_reiya"]
-[ext_resource type="Texture2D" uid="uid://bcp7eof4pwrwc" path="res://Art/bouble/IMG_2334.PNG" id="2_1uybf"]
+[ext_resource type="Script" path="res://Scripts/Bullet/PulseLaser.cs" id="1_h58b8"]
+[ext_resource type="Texture2D" uid="uid://bcp7eof4pwrwc" path="res://Art/bouble/IMG_2334.PNG" id="2_rpidn"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hmcti"]
 particle_flag_disable_z = true
@@ -27,12 +27,12 @@ gravity = Vector3(0, 0, 0)
 scale_min = 0.01
 scale_max = 0.01
 
-[node name="Lazer" type="RayCast2D"]
-modulate = Color(0.8, 1.6, 1.6, 1)
+[node name="PulseLaser" type="RayCast2D"]
+modulate = Color(0.2, 1, 1.8, 1)
 show_behind_parent = true
 target_position = Vector2(800, 0)
 collision_mask = 3
-script = ExtResource("1_reiya")
+script = ExtResource("1_h58b8")
 
 [node name="Line2D" type="Line2D" parent="."]
 points = PackedVector2Array(30, 0, 200, 0)
@@ -43,7 +43,7 @@ end_cap_mode = 2
 modulate = Color(1.2, 1.2, 1.2, 1)
 position = Vector2(30, 0)
 process_material = SubResource("ParticleProcessMaterial_hmcti")
-texture = ExtResource("2_1uybf")
+texture = ExtResource("2_rpidn")
 lifetime = 0.3
 
 [node name="EndParticles2D" type="GPUParticles2D" parent="."]
@@ -51,7 +51,7 @@ modulate = Color(1.2, 1.2, 1.2, 1)
 position = Vector2(200, 0)
 emitting = false
 process_material = SubResource("ParticleProcessMaterial_tknwd")
-texture = ExtResource("2_1uybf")
+texture = ExtResource("2_rpidn")
 lifetime = 0.3
 
 [node name="Timer" type="Timer" parent="."]

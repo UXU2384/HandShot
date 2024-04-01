@@ -11,7 +11,7 @@ public partial class FloatingNum : Label
 	{
 		Tween tween = CreateTween();
 		tween.TweenProperty(this, "position:y", -90, 1f);
-		tween.TweenProperty(this, "modulate:a", 0, 1f);
+		tween.TweenProperty(this, "modulate:a", 25, 0.5f);
 		tween.TweenCallback(Callable.From(QueueFree));
 	}
 }

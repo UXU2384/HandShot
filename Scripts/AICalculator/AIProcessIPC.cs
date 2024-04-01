@@ -82,6 +82,7 @@ public partial class AICalculator : Node
                 fingerPosition[i] = Json.ParseString(dataArray[i]).AsFloat32Array();
             }
             fingerPos = DetectAndStorePos(fingerPosition);
+            GD.Print(fingerPos);
         }
     }
     private void _on_pause_pressed()

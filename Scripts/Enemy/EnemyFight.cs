@@ -8,7 +8,7 @@ public partial class Enemy : CharacterBody2D, IDamageable
     protected double magnification = 1.1; // 升級增長倍率
     protected int exp = 0;
 
-    protected Ability BasicAbility { get; set; }
+    protected Ability BasicAbility;
     public Ability Ability { get; protected set; }
     public Stats Stats { get; set; }
 
@@ -19,10 +19,9 @@ public partial class Enemy : CharacterBody2D, IDamageable
     public event EnemyDiedEventHandler OnEnemyDied;
     public virtual void SetAbility()
     {
-        magnification *= Level;
-
-        exp = (int)(exp * magnification);
-        Ability = new Ability(BasicAbility, magnification);
+        double increasedValue = magnification * Level;
+        exp *= (int)increasedValue;
+        Ability = new Ability(BasicAbility, increasedValue);
         Stats = new Stats(Ability);
     }
     private void Attack()

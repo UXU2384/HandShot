@@ -1,13 +1,11 @@
 using Godot;
-using System;
 using Battle;
 
-public partial class Laser : RayCast2D
+public partial class Laser : RayCast2D, IBullet
 {
 	protected IDamageable parent;
-	public int Level = 1;
 	protected int atk = 0;
-	protected double magnification = 0.2;
+	public double Magnification { get; set; }
 	protected double atkInternal = 0.1, deltaTime = 0;
 	protected bool attacking = true;
 	protected Vector2 EndPoint;
@@ -16,28 +14,21 @@ public partial class Laser : RayCast2D
 	public override void _Ready()
 	{
 		SetParent();
-		atk = (int)(parent.Stats.TotalAtk * magnification);
+		atk = (int)(parent.Stats.TotalAtk * Magnification);
 		GetNode<Timer>("Timer").Start();
 	}
 	private void SetParent()
 	{
-		if (GetParent() is IDamageable damageable)
-		{
-			parent = damageable;
-		}
-		else
-		{
-			target = GetParent<Node2D>();
-			parent = GetNode<IDamageable>("../..");
+		target = GetNode<Node2D>("../.."); //finger sprites
+		parent = Player.Instance;
 
-			GetParent().RemoveChild(this);
-			if (parent is Node2D parent2D)
-			{
-				parent2D.AddChild(this);
-			}
-
-			LookAt(target.Position);
+		GetParent().RemoveChild(this);
+		if (parent is Node2D parent2D)
+		{
+			parent2D.AddChild(this);
 		}
+
+		LookAt(target.Position);
 	}
 	public override void _Process(double delta)
 	{
@@ -81,9 +72,6 @@ public partial class Laser : RayCast2D
 	private void _on_timer_timeout()
 	{
 		attacking = false;
-
-		Tween tween = CreateTween();
-		tween.TweenProperty(this, "scale:y", 0, 1f);
-		tween.TweenCallback(Callable.From(QueueFree));
+		QueueFree();
 	}
 }

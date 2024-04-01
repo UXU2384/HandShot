@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://blwr84b2ivtdj"]
+
+[ext_resource type="Script" path="res://Scripts/Skill/WaterGun.cs" id="1_i0phi"]
+[ext_resource type="PackedScene" uid="uid://b5qp4o5yrkfsb" path="res://Scenes/Bullet/pulse_laser.tscn" id="2_b1jg5"]
+
+[node name="WatreGun" type="Node"]
+script = ExtResource("1_i0phi")
+bulletScene = ExtResource("2_b1jg5")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

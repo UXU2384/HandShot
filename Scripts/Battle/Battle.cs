@@ -5,9 +5,9 @@ namespace Battle
 {
 	public interface IDamageable
 	{
-		public Ability Ability { get;}
-		public Stats Stats { get; set; }
-		public void TakeDamage(int damage);
+		Ability Ability { get; }
+		Stats Stats { get; set; }
+		void TakeDamage(int damage);
 	}
 	public readonly struct Ability
 	{
@@ -74,7 +74,7 @@ namespace Battle
 
 			DisplayNumber(body, -damage);
 		}
-		private static void DisplayNumber(Node2D body, int value)
+		static void DisplayNumber(Node2D body, int value)
 		{
 			var packedScene = GD.Load<PackedScene>("res://Scenes/UI/floating_num.tscn");
 			var floatingNum = packedScene.Instantiate<FloatingNum>();

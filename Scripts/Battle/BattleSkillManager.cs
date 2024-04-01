@@ -1,40 +1,36 @@
 using Godot;
-using System;
 
 namespace Battle
 {
-    public class SkillManager
+    public interface ISkill
     {
-        private double cd = 0, tick = 0;
-        private readonly PackedScene packedScene;
-        public SkillManager(string name, double cd)
-        {
-            try
-            {
-                packedScene = GD.Load<PackedScene>($"res://Scenes/Skill/{name}.tscn");
-            }
-            catch (Exception e)
-            {
-                GD.Print("Packed scene load error: " + e);
-            }
+        string SkillName { get; }
+        string SkillDescription { get; }
+        int Level { get; set; }
+        void Selected(int fingerNum);
+    }
 
-            this.cd = cd;
-            tick = cd;
-        }
-        public void Trigger(Node2D body)
-        {
-            var skill = packedScene.Instantiate();
-            body.AddChild(skill);
+    public interface IBullet
+    {
+        double Magnification { get; set; }
+    }
 
-            tick = 0;
-        }
-        public void Tick(double delta)
+    public class BulletManager
+    {
+        readonly PackedScene bullet;
+        public BulletManager(PackedScene packedScene)
         {
-            tick += delta;
+            bullet = packedScene;
         }
-        public bool Cooldown()
+        public void Trigger(Node body, double magnification)
         {
-            return tick >= cd;
+            var weaponInstance = bullet.Instantiate();
+
+            if (weaponInstance is IBullet bulletInstance)
+            {
+                bulletInstance.Magnification = magnification;
+                body.AddChild(weaponInstance);
+            }
         }
     }
 }

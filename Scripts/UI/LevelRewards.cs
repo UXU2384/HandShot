@@ -1,5 +1,4 @@
 using System;
-using System.Text.RegularExpressions;
 using Battle;
 using Godot;
 
@@ -10,9 +9,10 @@ internal enum RewardProcess
 }
 public partial class LevelRewards : Panel
 {
-	private readonly string[] skills = { "pulse_laser", "laser" };
-	private SkillManager[] rewards;
-	private SkillManager reward;
+	[Export]
+	public PackedScene[] skills;
+	private ISkill[] rewards;
+	private ISkill reward;
 
 	[Export]
 	public ColorRect[] optionRect;
@@ -33,7 +33,7 @@ public partial class LevelRewards : Panel
 		player = Player.Instance;
 		calculator = AICalculator.Instance;
 
-		rewards = new SkillManager[3];
+		rewards = new ISkill[3];
 
 		process = RewardProcess.SelectReward;
 
@@ -41,10 +41,11 @@ public partial class LevelRewards : Panel
 		for (int i = 0; i < rewards.Length; i++)
 		{
 			int rng = random.Next(skills.Length);
-			rewards[i] = new SkillManager(skills[rng], 1);
+			var skill = skills[rng].Instantiate() as ISkill;
+			rewards[i] = skill;
 
 			var optionLabel = GetNode<Label>($"HBoxContainer/Option{i + 1}/Label");
-			optionLabel.Text = $"{skills[rng]}\n{skills[rng]}";
+			optionLabel.Text = $"{rewards[i].SkillName}\nLV{rewards[i].Level}\n{rewards[i].SkillDescription}";
 		}
 
 		ProcessMode = ProcessModeEnum.WhenPaused;
@@ -121,7 +122,7 @@ public partial class LevelRewards : Panel
 
 			if (deltaTime >= confirmTime)
 			{
-				player.SetSkill(handNum, reward);
+				//player.SetSkill(handNum, reward);
 
 				deltaTime = 0;
 				process = RewardProcess.SelectReward;
